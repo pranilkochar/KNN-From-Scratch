@@ -24,7 +24,22 @@ We will build two scenarios:
 * **No black boxes:** By writing the math manually, you see exactly how the algorithm calculates "distance" between data points.
 * **The Importance of Scaling:** You'll see firsthand why we have to normalize data. If we don't scale the inputs, the Salary feature (which is in the lakhs) will completely drown out the Work Experience feature (which is just single digits) when calculating distance!
 
-## 🛠️ How to Use This
-1. Clone this repository.
-2. Open `knn_from_scratch.ipynb` in Jupyter Notebook, VS Code, or Google Colab.
-3. Run the cells step-by-step to see how the logic unfolds. Try changing the target user's inputs or the `k` value to see how the prediction changes!
+---
+
+## 💻 The Code, Step-by-Step
+
+Let's walk through exactly how to build this algorithm from scratch. We will use the `pandas` library to hold our data and `numpy` to handle some basic math.
+
+### Step 1: Setting up our "Analytics World" Data
+First, we need some historical data (our "neighbors"). We will create a simple dataset with 30 fictitious people, recording their Work Experience, Salary, and whether they are classified as "Rich" or "Not Rich".
+
+```python
+import pandas as pd
+import numpy as np
+
+# Creating our dummy dataset
+work_exp = [8, 2, 18, 1, 10, 5, 14, 3, 6, 2, 20, 9, 4, 16, 5, 1, 12, 7, 3, 10, 6, 17, 4, 8, 13, 7, 15, 9, 11, 19]
+salary = [112500, 42500, 237500, 26667, 137500, 69167, 187500, 53333, 87500, 37500, 266667, 125000, 58333, 212500, 75833, 31667, 162500, 100000, 48333, 131667, 81667, 225000, 65000, 112500, 175000, 93333, 200000, 119167, 150000, 250000]
+rich_status = ['Rich', 'Not Rich', 'Rich', 'Not Rich', 'Rich', 'Not Rich', 'Rich', 'Not Rich', 'Not Rich', 'Not Rich', 'Rich', 'Rich', 'Not Rich', 'Rich', 'Not Rich', 'Not Rich', 'Rich', 'Not Rich', 'Not Rich', 'Rich', 'Not Rich', 'Rich', 'Not Rich', 'Rich', 'Rich', 'Not Rich', 'Rich', 'Rich', 'Rich', 'Rich']
+
+df = pd.DataFrame({'work_exp': work_exp, 'salary': salary, 'rich_status': rich_status})
