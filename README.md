@@ -118,3 +118,13 @@ print(f"\nPredicted Richness for {target_exp} YOE and ₹{target_sal} salary: {n
 
 Predicted Richness for 15 YOE and ₹78000 salary: Rich
 ```
+---
+
+## ⚠️ Limitations of KNN (Why we don't always use it)
+
+While KNN is incredibly intuitive and a fantastic starting point for learning analytics, it has some major drawbacks in the real world:
+
+* **It is a "Lazy Learner":** Unlike algorithms that build a mathematical formula during a dedicated "training" phase, KNN doesn't actually learn a model upfront. It simply stores and memorizes the entire dataset in memory. 
+* **Extremely Slow on Large Datasets:** Because it is a lazy learner, every time you want to make a *single* new prediction, the algorithm has to calculate the distance between the new input and *every single historical row* in your dataset. If you have millions of records, prediction becomes incredibly slow and computationally expensive.
+* **The "Odd K" Rule:** For binary classification problems (like predicting "Rich" vs "Not Rich"), your `k` value should ideally be an odd number. If you choose an even number like `k=4`, you risk getting a 2-to-2 tie among the neighbors. Picking an odd number guarantees a tiebreaker.
+* **Highly Sensitive to Unscaled Data:** As demonstrated in Step 3, KNN relies entirely on distance. If you do not manually normalize your data, features with massive numbers (like Salary) will completely dominate features with small numbers (like Years of Experience).
